@@ -57,8 +57,8 @@ Test titles embed these ids (`[C46] ...`) so `scripts/report-to-testrail.ts` can
 
 ## CI/CD
 
-- **`ci.yml`** — on every push/PR: installs dependencies, runs the Playwright suite against a local preview build, uploads the HTML report as a workflow artifact. On pushes to `main`, it also reports results to TestRail.
-- **`deploy-pages.yml`** — on push to `main`: builds the app (with the `/DynQRGen/` base path GitHub Pages needs) and deploys it via `actions/deploy-pages`.
+- **`ci.yml`** — the merge gate. On every push/PR: installs dependencies, runs the Playwright suite against a local preview build, uploads the HTML report as a workflow artifact. Pure pass/fail, no external side effects — a [ruleset](https://github.com/PaulBaSa/DynQRGen/rules/20147279) requires this check (and a PR) before merging into `master`.
+- **`deploy-pages.yml`** — on push to `master`: builds the app (with the `/DynQRGen/` base path GitHub Pages needs), deploys it via `actions/deploy-pages`, then runs a `smoke-test` job that re-runs the same Playwright suite against the live deployed URL (`PLAYWRIGHT_BASE_URL`) — a release-verification pass distinct from the pre-merge gate. That job also reports results to TestRail, so a TestRail run only ever reflects code that's actually live in production, not just code that merged.
 
 ## TestRail integration
 
@@ -66,7 +66,7 @@ To enable TestRail reporting:
 1. Copy `.env.example` to `.env` and fill in `TESTRAIL_URL`, `TESTRAIL_USERNAME` (your login email), `TESTRAIL_API_KEY` (from My Settings → API Keys, with API access enabled under Administration → Site Settings → API), and `TESTRAIL_PROJECT_ID`.
 2. Run `npm run setup:testrail` once to create the suite/section and test cases `C46`–`C51` matching the table above (case ids are TestRail-assigned; update the `[C#]` tags in `tests/*.spec.ts` if you regenerate them).
 3. Add the same values as repo secrets (`TESTRAIL_URL`, `TESTRAIL_USERNAME`, `TESTRAIL_API_KEY`, `TESTRAIL_PROJECT_ID`, `TESTRAIL_SUITE_ID`) so CI can report results.
-4. On pushes to `main`, CI parses the Playwright JSON report, creates a new TestRail test run, and posts pass/fail results per case.
+4. After a successful deploy to `master`, the `smoke-test` job parses the Playwright JSON report, creates a new TestRail test run, and posts pass/fail results per case — verified against production, not just the merged code.
 
 Run it manually with:
 ```bash
@@ -75,4 +75,4 @@ TESTRAIL_URL=... TESTRAIL_USERNAME=... TESTRAIL_API_KEY=... npm run report:testr
 
 ## Live demo
 
-Deployed via GitHub Pages from `main`: `https://<your-username>.github.io/DynQRGen/`
+Deployed via GitHub Pages from `master`: `https://paulbasa.github.io/DynQRGen/`
