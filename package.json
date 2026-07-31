@@ -11,11 +11,13 @@
     "preview": "vite preview --config app/vite.config.ts --port 4173",
     "test": "playwright test --config tests/playwright.config.ts",
     "test:headed": "playwright test --config tests/playwright.config.ts --headed",
-    "report:testrail": "tsx scripts/report-to-testrail.ts"
+    "report:testrail": "tsx scripts/report-to-testrail.ts",
+    "setup:testrail": "tsx scripts/setup-testrail.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",
     "@types/qrcode": "^1.5.5",
+    "dotenv": "^16.6.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vite": "^5.4.0"

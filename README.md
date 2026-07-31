@@ -46,14 +46,14 @@ Login with `admin` / `admin123`.
 
 | ID | Spec | What it checks |
 |---|---|---|
-| C1 | `login.spec.ts` | Valid login succeeds and shows the generator |
-| C2 | `login.spec.ts` | Invalid login shows an error and stays on the login screen |
-| C3 | `login.spec.ts` | Session persists across a page reload |
-| C4 | `qr-generation.spec.ts` | Static JSON (no placeholder) generates a QR matching the input exactly |
-| C5 | `qr-generation.spec.ts` | `{timestamp}` resolves to a valid, parseable timestamp |
-| C6 | `qr-generation.spec.ts` | Clicking Generate again produces an updated timestamp |
+| C46 | `login.spec.ts` | Valid login succeeds and shows the generator |
+| C47 | `login.spec.ts` | Invalid login shows an error and stays on the login screen |
+| C48 | `login.spec.ts` | Session persists across a page reload |
+| C49 | `qr-generation.spec.ts` | Static JSON (no placeholder) generates a QR matching the input exactly |
+| C50 | `qr-generation.spec.ts` | `{timestamp}` resolves to a valid, parseable timestamp |
+| C51 | `qr-generation.spec.ts` | Clicking Generate again produces an updated timestamp |
 
-Test titles embed these ids (`[C1] ...`) so `scripts/report-to-testrail.ts` can map Playwright results back to TestRail test cases.
+Test titles embed these ids (`[C46] ...`) so `scripts/report-to-testrail.ts` can map Playwright results back to TestRail test cases. These were created via `npm run setup:testrail` (`scripts/setup-testrail.ts`), a one-off script that provisions the suite/section/cases in TestRail — safe to re-run only against an empty project, since it doesn't check for existing cases.
 
 ## CI/CD
 
@@ -63,9 +63,10 @@ Test titles embed these ids (`[C1] ...`) so `scripts/report-to-testrail.ts` can 
 ## TestRail integration
 
 To enable TestRail reporting:
-1. In your TestRail instance, create a project and a suite containing test cases `C1`–`C6` matching the table above.
-2. Add these repo secrets: `TESTRAIL_URL` (e.g. `https://yourinstance.testrail.io`), `TESTRAIL_USERNAME`, `TESTRAIL_API_KEY`. Optionally set `TESTRAIL_PROJECT_ID` / `TESTRAIL_SUITE_ID` if not using the defaults in `scripts/report-to-testrail.ts`.
-3. On pushes to `main`, CI parses the Playwright JSON report, creates a new TestRail test run, and posts pass/fail results per case.
+1. Copy `.env.example` to `.env` and fill in `TESTRAIL_URL`, `TESTRAIL_USERNAME` (your login email), `TESTRAIL_API_KEY` (from My Settings → API Keys, with API access enabled under Administration → Site Settings → API), and `TESTRAIL_PROJECT_ID`.
+2. Run `npm run setup:testrail` once to create the suite/section and test cases `C46`–`C51` matching the table above (case ids are TestRail-assigned; update the `[C#]` tags in `tests/*.spec.ts` if you regenerate them).
+3. Add the same values as repo secrets (`TESTRAIL_URL`, `TESTRAIL_USERNAME`, `TESTRAIL_API_KEY`, `TESTRAIL_PROJECT_ID`, `TESTRAIL_SUITE_ID`) so CI can report results.
+4. On pushes to `main`, CI parses the Playwright JSON report, creates a new TestRail test run, and posts pass/fail results per case.
 
 Run it manually with:
 ```bash

@@ -4,8 +4,12 @@
 // tests without a case id are skipped. Requires TESTRAIL_URL,
 // TESTRAIL_USERNAME, TESTRAIL_API_KEY, and (optionally) TESTRAIL_PROJECT_ID /
 // TESTRAIL_SUITE_ID env vars — see README for TestRail project setup.
+import "dotenv/config";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 interface PlaywrightSpecResult {
   title: string;

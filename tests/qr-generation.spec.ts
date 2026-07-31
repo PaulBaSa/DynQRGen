@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId("generate-btn")).toBeVisible();
 });
 
-test("[C4] static JSON with no placeholder generates a QR matching the input exactly", async ({ page }) => {
+test("[C49] static JSON with no placeholder generates a QR matching the input exactly", async ({ page }) => {
   const staticPayload = `{"event":"checkin","location":"front-desk"}`;
   await page.getByTestId("template-input").fill(staticPayload);
   await page.getByTestId("generate-btn").click();
@@ -16,7 +16,7 @@ test("[C4] static JSON with no placeholder generates a QR matching the input exa
   await expect(page.getByTestId("qr-payload")).toHaveText(staticPayload);
 });
 
-test("[C5] {timestamp} placeholder resolves to a valid, parseable timestamp", async ({ page }) => {
+test("[C50] {timestamp} placeholder resolves to a valid, parseable timestamp", async ({ page }) => {
   await page.getByTestId("template-input").fill(`{"event":"checkin","timestamp":"{timestamp}"}`);
   await page.getByTestId("generate-btn").click();
 
@@ -27,7 +27,7 @@ test("[C5] {timestamp} placeholder resolves to a valid, parseable timestamp", as
   expect(Number.isNaN(Date.parse(parsed.timestamp))).toBe(false);
 });
 
-test("[C6] clicking Generate again updates the resolved timestamp", async ({ page }) => {
+test("[C51] clicking Generate again updates the resolved timestamp", async ({ page }) => {
   await page.getByTestId("template-input").fill(`{"event":"checkin","timestamp":"{timestamp}"}`);
 
   await page.getByTestId("generate-btn").click();

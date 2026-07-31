@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("[C1] valid login succeeds and shows the QR generator", async ({ page }) => {
+test("[C46] valid login succeeds and shows the QR generator", async ({ page }) => {
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("admin123");
   await page.getByRole("button", { name: "Log in" }).click();
@@ -12,7 +12,7 @@ test("[C1] valid login succeeds and shows the QR generator", async ({ page }) =>
   await expect(page.getByTestId("generate-btn")).toBeVisible();
 });
 
-test("[C2] invalid login shows an error and stays on the login screen", async ({ page }) => {
+test("[C47] invalid login shows an error and stays on the login screen", async ({ page }) => {
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("wrong-password");
   await page.getByRole("button", { name: "Log in" }).click();
@@ -21,7 +21,7 @@ test("[C2] invalid login shows an error and stays on the login screen", async ({
   await expect(page.getByRole("button", { name: "Log in" })).toBeVisible();
 });
 
-test("[C3] session persists across a page reload", async ({ page }) => {
+test("[C48] session persists across a page reload", async ({ page }) => {
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("admin123");
   await page.getByRole("button", { name: "Log in" }).click();
