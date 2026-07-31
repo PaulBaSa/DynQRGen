@@ -49,6 +49,12 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
 
+      - name: Write job summary
+        run: |
+          echo "## 🚀 Deployed to GitHub Pages" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Live URL: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+
   smoke-test:
     needs: deploy
     runs-on: ubuntu-latest
@@ -70,6 +76,10 @@ jobs:
         env:
           PLAYWRIGHT_BASE_URL: ${{ needs.deploy.outputs.page_url }}
         run: npm test
+
+      - name: Write job summary
+        if: always()
+        run: npx tsx scripts/write-summary.ts "Production Smoke Test Results" "${{ needs.deploy.outputs.page_url }}"
 
       - name: Upload Playwright report
         if: always()
