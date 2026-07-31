@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// When PLAYWRIGHT_BASE_URL is set (e.g. the live GitHub Pages URL), tests run
+// against that deployed site instead of building and previewing locally.
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:4173";
+
 export default defineConfig({
   testDir: ".",
   fullyParallel: true,
@@ -11,17 +15,19 @@ export default defineConfig({
     ["list"],
   ],
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL,
     trace: "on-first-retry",
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
   ],
-  webServer: {
-    command: "npm run build && npm run preview",
-    cwd: "..",
-    url: "http://localhost:4173",
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
+    : {
+        command: "npm run build && npm run preview",
+        cwd: "..",
+        url: "http://localhost:4173",
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 });

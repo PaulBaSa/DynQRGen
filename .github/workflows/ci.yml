@@ -32,11 +32,3 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 14
-
-      - name: Report results to TestRail
-        if: always() && github.ref == 'refs/heads/master'
-        env:
-          TESTRAIL_URL: ${{ secrets.TESTRAIL_URL }}
-          TESTRAIL_USERNAME: ${{ secrets.TESTRAIL_USERNAME }}
-          TESTRAIL_API_KEY: ${{ secrets.TESTRAIL_API_KEY }}
-        run: npm run report:testrail
