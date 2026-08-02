@@ -11,7 +11,7 @@ body {
 }
 
 .login,
-.generator {
+.app-shell {
   width: 100%;
   max-width: 420px;
   display: flex;
@@ -19,24 +19,91 @@ body {
   gap: 0.5rem;
 }
 
-.generator header {
+.app-shell header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.tabs button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.generator-view,
+.scan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 textarea {
   font-family: monospace;
 }
 
-#qr-payload {
+#qr-payload,
+#scan-result {
   background: rgba(127, 127, 127, 0.15);
   padding: 0.5rem;
   border-radius: 4px;
   word-break: break-all;
   white-space: pre-wrap;
+  min-height: 1.2em;
 }
 
 [role="alert"] {
   color: #c0392b;
+}
+
+.saved-templates {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.3);
+  padding-top: 0.5rem;
+}
+
+.save-template-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.save-template-form input {
+  flex: 1;
+}
+
+#saved-template-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#saved-template-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#saved-template-list li span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.camera-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#camera-preview {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 4px;
 }
